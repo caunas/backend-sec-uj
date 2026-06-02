@@ -4,6 +4,7 @@ from textual.widgets import Input, Button, Label
 from auth import signin
 from ui.register_screen import RegisterScreen
 
+
 class LoginScreen(Screen):
 
     def compose(self):
@@ -32,25 +33,29 @@ class LoginScreen(Screen):
             id="go_register"
         )
 
+    def handle_login(self):
+        username = self.query_one("#username", Input).value
+        password = self.query_one("#password", Input).value
+
+        return signin(username, password)
+
     def on_button_pressed(self, event):
+
+        message = self.query_one("#message", Label)
+
         if event.button.id == "go_register":
             self.app.push_screen(RegisterScreen())
             return
-        
+
         if event.button.id == "login":
 
-            username = self.query_one("#username")
-            password = self.query_one("#password")
-
-            user = signin(username, password)
-
-            message = self.query_one("#message")
-
             try:
-                result = signin(username, password)
+                result = self.handle_login()
                 message.update(result)
 
-                # poderia ir para a home
 
             except ValueError as e:
                 message.update(str(e))
+
+            except Exception:
+                message.update("Erro inesperado no login.")
