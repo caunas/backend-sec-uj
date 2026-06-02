@@ -13,10 +13,12 @@ def create_new_account(username, password):
     if len(password) < 4:
         raise ValueError("Senha deve ter ao menos 4 caracteres.")
 
+
     user = User(username, password)
 
-    if user in users:
-        raise Exception("Usuário já cadastrado.")
+    for existing in users:
+        if existing.username == username:
+            raise Exception("Usuário já cadastrado.")
 
     users.append(user)
 
@@ -30,12 +32,11 @@ def signin(username, password):
         raise ValueError("Preencha todos os campos.")
 
     # login deve validar usuário e senha.
-
-    payload = User(username, password)
-
-    if payload in users:
-        return f"Bem-vindo {payload.username}"
-    else:
-        raise ValueError("Credenciais inválidas.")
+   
+    for user in users:
+        if user.username == username and user.password == password:
+            return f"Bem-vindo {username}"
+    
+    raise ValueError("Credenciais inválidas.")
 
 

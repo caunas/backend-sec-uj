@@ -10,9 +10,3 @@ class User:
         USERNAME: {self.username}
         PASSWORD: hahaha, nice try.
         """)
-
-    def __eq__(self, other):
-        return(
-                self.username == other.username,
-                self.password == other.password
-                )
